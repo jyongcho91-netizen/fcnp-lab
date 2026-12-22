@@ -95,6 +95,15 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
   .block{padding:36px 0 56px}
   .prof{flex-direction:column;gap:18px}
 }
+.cnt{margin-left:4px;font-size:15px;font-weight:500;color:var(--sub)}
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ac{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ac b{display:block;overflow-wrap:anywhere}
+.ac span{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.yr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0}
+.yr+.yr{border-top:1px solid var(--line)}
+.yr strong{padding-top:10px;font-size:18px;color:var(--main)}
+@media(max-width:760px){.ag{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ac{padding:10px}.ac span{font-size:13px}.yr{grid-template-columns:minmax(0,1fr);gap:8px}.yr strong{padding:0}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -181,7 +190,45 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
         </div>
     </div>
     <div class="part" data-part="members"></div>
-    <div class="part" data-part="alumni"><p class="todo">졸업생 입력 예정</p></div>
+    <div class="part" data-part="alumni">
+      <section class="group"><h3>Ph.D. <small class="cnt">4명</small></h3>
+        <div class="yr"><strong>2026</strong><div class="ag">
+          <div class="ac"><b>송시훈</b><span>2021.03 – 2026.08</span></div>
+          <div class="ac"><b>김주형</b><span>2022.03 – 2026.02</span></div>
+          <div class="ac"><b>윤석민</b><span>2022.03 – 2026.02</span></div>
+          <div class="ac"><b>채승훈</b><span>2026.02 졸업</span></div></div></div></section>
+      <section class="group"><h3>Master's <small class="cnt">24명</small></h3>
+        <div class="yr"><strong>2026</strong><div class="ag">
+          <div class="ac"><b>김태연</b><span>2024.03 – 2026.02</span></div>
+          <div class="ac"><b>박유진</b><span>2024.09 – 2026.02</span></div></div></div>
+        <div class="yr"><strong>2025</strong><div class="ag">
+          <div class="ac"><b>최원영</b><span>2023.09 – 2025.08</span></div>
+          <div class="ac"><b>BENINGAS</b><span>2023.09 – 2025.08</span></div>
+          <div class="ac"><b>김희은</b><span>2023.03 – 2025.02</span></div>
+          <div class="ac"><b>이서진</b><span>2023.03 – 2025.02</span></div></div></div>
+        <div class="yr"><strong>2024</strong><div class="ag">
+          <div class="ac"><b>문정하</b><span>2022.09 – 2024.08</span></div>
+          <div class="ac"><b>서수희</b><span>2022.09 – 2024.08</span></div>
+          <div class="ac"><b>위건</b><span>2023.03 – 2024.08</span></div>
+          <div class="ac"><b>이선진</b><span>2023.03 – 2024.08</span></div>
+          <div class="ac"><b>박주영</b><span>2022.03 – 2024.02</span></div></div></div>
+        <div class="yr"><strong>2023</strong><div class="ag">
+          <div class="ac"><b>최진혁</b><span>2022.03 – 2023.08</span></div>
+          <div class="ac"><b>김지희</b><span>2021.03 – 2023.02</span></div></div></div>
+        <div class="yr"><strong>2022</strong><div class="ag">
+          <div class="ac"><b>박영신</b><span>2020.03 – 2022.08</span></div>
+          <div class="ac"><b>정미진</b><span>2020.03 – 2022.08</span></div>
+          <div class="ac"><b>조은서</b><span>2021.03 – 2022.08</span></div>
+          <div class="ac"><b>김원</b><span>2020.03 – 2022.02</span></div></div></div>
+        <div class="yr"><strong>2021</strong><div class="ag">
+          <div class="ac"><b>김지혜</b><span>2019.03 – 2021.02</span></div>
+          <div class="ac"><b>반유진</b><span>2019.03 – 2021.02</span></div>
+          <div class="ac"><b>오지수</b><span>2019.03 – 2021.02</span></div>
+          <div class="ac"><b>장다혜</b><span>2019.03 – 2021.02</span></div></div></div>
+        <div class="yr"><strong>2020</strong><div class="ag">
+          <div class="ac"><b>김주형</b><span>2018.03 – 2020.02</span></div>
+          <div class="ac"><b>오규연</b><span>2018.03 – 2020.02</span></div>
+          <div class="ac"><b>이수연</b><span>2018.03 – 2020.02</span></div></div></div></section></div>
   </div></section>
 
   <section class="panel" data-tab="publications"><div class="wrap block">
