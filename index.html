@@ -120,14 +120,6 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 .papers .doi{margin-top:6px;font-size:15px}
 .papers .doi a{color:var(--main)}
 @media(max-width:760px){nav.sub.two{grid-template-columns:1fr 1fr}.papers li{padding-top:0}}
-.contact{margin-top:24px}
-.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin:0 0 24px}
-.contact dt{color:var(--sub);font-weight:600}
-.contact dd{margin:0;overflow-wrap:anywhere}
-.contact a{color:var(--main)}
-.map{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:var(--tint)}
-.contact .maplink{margin-top:12px;font-weight:600}
-@media(max-width:760px){.contact dl{gap:8px 18px}.map{height:320px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -272,14 +264,9 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 
   <section class="panel" data-tab="contact"><div class="wrap block">
     <h2>Contact</h2>
-    <div class="item contact">
-      <dl>
-        <dt>주소</dt><dd>(61186) 광주광역시 북구 용봉로 77<br>전남대학교 농업생명과학대학 3호관 103호</dd>
-        <dt>연락처</dt><dd><a href="tel:062-530-2143">062-530-2143</a></dd>
-        <dt>이메일</dt><dd><a href="mailto:jyongcho17@jnu.ac.kr">jyongcho17@jnu.ac.kr</a></dd>
-      </dl>
-      <iframe class="map" title="전남대학교 농업생명과학대학 3호관 지도" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1500!2d126.902734!3d35.176387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35718c505e0ef77b:0x65449f622bacfd9c!2s%EC%A0%84%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%86%8D%EC%97%85%EC%83%9D%EB%AA%85%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%993%ED%98%B8%EA%B4%80!5e0!3m2!1sko!2skr!4v1766390000000!5m2!1sko!2skr" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <p class="maplink"><a href="https://maps.app.goo.gl/BFvMY3gimyQ2dLNp7" target="_blank" rel="noopener">Google 지도에서 열기</a></p>
+    <div class="list">
+      <div class="item"><h3>위치</h3><p class="todo">주소 입력 예정</p></div>
+      <div class="item"><h3>연락처</h3><p class="todo">전화, 이메일 입력 예정</p></div>
     </div>
   </div></section>
 </main>
@@ -410,7 +397,7 @@ const papers = [
   {date:"2025-08", title:"Application of innovative gas-permeable four-layered film for packaging diced radish (Raphanus sativus L.) kimchi to extend shelf life under fluctuating temperature conditions", journal:"Food Chemistry: X", detail:"2025, 30, 103008", authors:"So Yoon Park, Suk-Min Yun, Jeong-Yong Cho, Bo-Sung Shin, Ho Hyun Chun", doi:"10.1016/j.fochx.2025.103008"},
   {date:"2025-06", title:"Identification of phenolic compounds from purple pepper (Capsicum annuum L.) and their radical scavenging activities", journal:"Food Science and Preservation", detail:"2025, 32(3), 371-383", authors:"Seung-Hun chae, Soo-Hee Seo, Ye-Seon Won, Heon-Woong Kim, Sang-Hyeon Lee, Jae-Hak Moon, Jeong-Yong Cho", doi:"10.11002/fsp.2025.32.3.371"},
   {date:"2025-04", title:"Changes in Quality and Metabolites of Pickled Purple Radish During Storage", journal:"Foods", detail:"2025, 14(7), 1259", authors:"Seung-Hun Chae, Sang-Hyeon Lee, Seung-Hwan Kim, Si-Hun Song, Jae-Hak Moon, Heon-Woong Kim, Jeong-Yong Cho", doi:"10.3390/foods14071259"},
-  {date:"2025-04", title:"New method for evaluating antioxidant activity using high performance liquid chromatography", journal:"Korean journal of food science and technology", detail:"2025, 57(2), 209-216", authors:"Ji-Won Seo, Hyoung-Jae Lee, Jeong-Yong Cho, Jae-Hak Moon", doi:"10.9721/kjfst.2025.57.2.209"},
+  {date:"2025-04", title:"New method for evaluating antioxidant activity using high performance liquid chromatography", journal:"Korean Journal of Food Science and Technology", detail:"2025, 57(2), 209-216", authors:"Ji-Won Seo, Hyoung-Jae Lee, Jeong-Yong Cho, Jae-Hak Moon", doi:"10.9721/kjfst.2025.57.2.209"},
   {date:"2025-03", title:"Encapsulated essential oils in protein-polysaccharide biopolymers: characteristics and applications in the biomedical and food industries", journal:"Food Science and Biotechnology", detail:"2025, 34(4), 851-869", authors:"Bethlehem Mekasha Worku, Nurelegne Tefera Shibeshi, Tian Zhiyuan, Jeong-Yong Cho, Jong-Bang Eun", doi:"10.1007/s10068-024-01724-8"},
   {date:"2025-03", title:"증제녹차의 열처리에 의한 비휘발성 대사체 변화", journal:"한국차학회지", detail:"2025, 31(1), 81-91", authors:"이지연, 서민수, 위건, 홍지우, 송시훈, 박근형, 문제학, 김영민, 조정용", doi:"10.29225/jkts.2025.31.1.81"},
   {date:"2025-03", title:"『한국차학회지』(1995-2024)를 통해 본 인문사회계열 논문의 차 연구주제와 소속기관 동향 분석", journal:"한국차학회지", detail:"2025, 31(1), 40-55", authors:"고연미, 김선재, 조정용, 현숙경, 정현구, 김대영, 심두보", doi:"10.29225/jkts.2025.31.1.40"},
@@ -467,7 +454,10 @@ const papers = [
   {date:"2026-10", title:"Growth stage-dependent changes in quality characteristics and non-volatile metabolites of purple radish (Raphanus sativus L.)", journal:"Food Science and Preservation", detail:"2026, 33(5), 842-858", authors:"Seung-Hun Chae, Si-Hun Song, Ye-Seon Won, Seon-Jin Lee, Heon-Woong Kim, Jae-Hak Moon, Sang-Hyeon Lee, Jung Su Jo, Jeong-Yong Cho", doi:"10.11002/fsp.2026.33.5.842"},
   {date:"2026-10", title:"Evaluation of novel rebaudioside M analogs: Insights into structure, physicochemical, aqueous solubility, and E-tongue characteristics", journal:"LWT", detail:"2026, 258, 120046", authors:"Ok-Cheol Kim, Hye-Jin Kim, Hee-Min Lee, Da-Eun Jang, Ki-Nam Yoon, Hye-Jin Kang, Seong-Jin Hong, Jeong-Yong Cho, Young-Min Kim", doi:"10.1016/j.lwt.2026.120046"},
   {date:"2026-05", title:"New acetylcoumaroylsucrose derivatives from the fruits of Prunus mume and LC-MS-based metabolite analysis of green plum syrup", journal:"Food Chemistry", detail:"2026, 512, 148917", authors:"Da Hye Jang, So Ah Kim, Jae-Hak Moon, Ye-Seon Won, Ju Hyung Kim, Sang-Hoon Lee, Heon-Woong Kim, Ryeong Ha Kwon, Jeong-Yong Cho", doi:"10.1016/j.foodchem.2026.148917"},
-  {date:"2026-09", title:"Chemical Characterization and Field Efficacy of a Clove (Syzygium aromaticum) Extract Suspension Concentrate Against Pepper Anthracnose", journal:"Journal of Phytopathology", detail:"2026, 174(5), e70413", authors:"Ju Yeon Park, Yu Na Kim, Song Hee Han, Su Zy Kim, Jeong-Yong Cho, Si‐Hun Song, Jang Hoon Lee, Young Cheol Kim", doi:"10.1111/jph.70413"}
+  {date:"2026-09", title:"Chemical Characterization and Field Efficacy of a Clove (Syzygium aromaticum) Extract Suspension Concentrate Against Pepper Anthracnose", journal:"Journal of Phytopathology", detail:"2026, 174(5), e70413", authors:"Ju Yeon Park, Yu Na Kim, Song Hee Han, Su Zy Kim, Jeong-Yong Cho, Si‐Hun Song, Jang Hoon Lee, Young Cheol Kim", doi:"10.1111/jph.70413"},
+  {date:"2026-09", title:"Phenolic profiling of Korean chwinamul (Aster scaber, Ligularia fischeri, and Ligularia stenocephala) using UPLC-DAD-QToF/MS and UPLC-QTRAP-MS/MS", journal:"Journal of Food Composition and Analysis", detail:"2026, 157, 109355", authors:"Ju Hyung Kim, Ryeong Ha Kwon, So Ah Kim, Jeong Hyeon Ahn, Kwang-Sik Lee, Jeong-Yong Cho, Heon-Woong Kim", doi:"10.1016/j.jfca.2026.109355"},
+  {date:"2024-04", title:"대체 감미료를 활용한 저당 유자 시럽 제조 및 이화학적 특성 조사", journal:"한국식품영양학회지", detail:"2024, 37(2), 67-79", authors:"박윤하, 이보배, 임애은, 조정용, 남승희", doi:"10.9799/ksfan.2024.37.2.067"},
+  {date:"2023-11", title:"때죽나무 열매 추출물을 이용한 왕우렁이 방제효과", journal:"한국유기농업학회지", detail:"2023, 31(4), 441-451", authors:"이진희, 최덕수, 조정용, 김영철", url:"https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003016637"}
 ];
 const isProfessor = name => /^(조정용|Jeong-?\s?Yong Cho|Cho,? Jeong-?\s?Yong)$/i.test(name);
 const paperBox = document.querySelector('[data-part="paper"]');
@@ -495,6 +485,14 @@ const years = {};
     link.rel = 'noopener';
     doi.append(link);
     item.append(doi);
+  } else if (p.url) {
+    const line = el('p', 'doi');
+    const link = el('a', '', 'KCI 논문 페이지에서 보기');
+    link.href = p.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    line.append(link);
+    item.append(line);
   }
   years[year].append(item);
 });
