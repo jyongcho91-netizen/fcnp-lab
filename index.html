@@ -274,7 +274,7 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
     <h2>Contact</h2>
     <div class="item contact">
       <dl>
-        <dt>주소</dt><dd>(61186) 광주광역시 북구 용봉로 77<br>전남대학교 농업생명과학대학 3호관 103호</dd>
+        <dt>주소</dt><dd>(61186) 전남광주통합특별시 북구 용봉로 77<br>전남대학교 농업생명과학대학 3호관 103호</dd>
         <dt>연락처</dt><dd><a href="tel:062-530-2143">062-530-2143</a></dd>
         <dt>이메일</dt><dd><a href="mailto:jyongcho17@jnu.ac.kr">jyongcho17@jnu.ac.kr</a></dd>
       </dl>
@@ -470,7 +470,8 @@ const papers = [
   {date:"2026-09", title:"Chemical Characterization and Field Efficacy of a Clove (Syzygium aromaticum) Extract Suspension Concentrate Against Pepper Anthracnose", journal:"Journal of Phytopathology", detail:"2026, 174(5), e70413", authors:"Ju Yeon Park, Yu Na Kim, Song Hee Han, Su Zy Kim, Jeong-Yong Cho, Si‐Hun Song, Jang Hoon Lee, Young Cheol Kim", doi:"10.1111/jph.70413"},
   {date:"2026-09", title:"Phenolic profiling of Korean chwinamul (Aster scaber, Ligularia fischeri, and Ligularia stenocephala) using UPLC-DAD-QToF/MS and UPLC-QTRAP-MS/MS", journal:"Journal of Food Composition and Analysis", detail:"2026, 157, 109355", authors:"Ju Hyung Kim, Ryeong Ha Kwon, So Ah Kim, Jeong Hyeon Ahn, Kwang-Sik Lee, Jeong-Yong Cho, Heon-Woong Kim", doi:"10.1016/j.jfca.2026.109355"},
   {date:"2024-04", title:"대체 감미료를 활용한 저당 유자 시럽 제조 및 이화학적 특성 조사", journal:"한국식품영양학회지", detail:"2024, 37(2), 67-79", authors:"박윤하, 이보배, 임애은, 조정용, 남승희", doi:"10.9799/ksfan.2024.37.2.067"},
-  {date:"2023-11", title:"때죽나무 열매 추출물을 이용한 왕우렁이 방제효과", journal:"한국유기농업학회지", detail:"2023, 31(4), 441-451", authors:"이진희, 최덕수, 조정용, 김영철", url:"https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003016637"}
+  {date:"2023-11", title:"때죽나무 열매 추출물을 이용한 왕우렁이 방제효과", journal:"한국유기농업학회지", detail:"2023, 31(4), 441-451", authors:"이진희, 최덕수, 조정용, 김영철", url:"https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003016637"},
+  {date:"2022-10", title:"Inhibitory Effects of Acetyloctadecadienediynoic Acid Isolated from Leaves of Dendropanax morbiferus on Viability and Self-Renewal Activity of Glioma Stem-Like Cells", journal:"Journal of Medicinal Food", detail:"2022, 25(10), 963-970", authors:"Hyun-Jin Kim, Young Shin Park, Jihee Kim, Jae-Hak Moon, Seongsoo Lee, Sung-Suk Suh, Hang Yeon Jeong, Jeong-Yong Cho, Sung-Hak Kim", url:"https://pubmed.ncbi.nlm.nih.gov/36260138/"}
 ];
 const isProfessor = name => /^(조정용|Jeong-?\s?Yong Cho|Cho,? Jeong-?\s?Yong)$/i.test(name);
 const paperBox = document.querySelector('[data-part="paper"]');
@@ -500,7 +501,7 @@ const years = {};
     item.append(doi);
   } else if (p.url) {
     const line = el('p', 'doi');
-    const link = el('a', '', 'KCI 논문 페이지에서 보기');
+    const link = el('a', '', (p.url.includes('pubmed') ? 'PubMed' : 'KCI') + ' 논문 페이지에서 보기');
     link.href = p.url;
     link.target = '_blank';
     link.rel = 'noopener';
