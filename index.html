@@ -263,10 +263,10 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 </dialog>
 
 <script>
-// 활동 사진: src에 'images/파일이름.jpg'를 넣으면 빈칸이 사진으로 바뀝니다. 줄을 더하면 사진이 늘어납니다.
+// 활동 사진: src에 'images/파일이름.jpg'를 넣으면 빈칸이 사진으로 바뀝니다. pos는 작은 칸에서 보일 위치입니다(선택). 줄을 더하면 사진이 늘어납니다.
 const activities = [
-  {title:'활동 제목', date:'날짜', src:''},
-  {title:'활동 제목', date:'날짜', src:''},
+  {title:'', date:'', src:'images/activity-01.avif', pos:'50% 85%'},
+  {title:'', date:'', src:'images/activity-02.avif'},
   {title:'활동 제목', date:'날짜', src:''},
   {title:'활동 제목', date:'날짜', src:''}
 ];
@@ -284,15 +284,16 @@ document.querySelectorAll('.photos').forEach(box => {
     pic.className = 'pic';
     if (a.src) {
       const img = document.createElement('img');
-      img.alt = '';
+      img.alt = a.title || '연구실 활동 사진';
       img.src = a.src;
+      if (a.pos) img.style.objectPosition = a.pos;
       pic.append(img);
       card.type = 'button';
       card.onclick = () => {
         const large = dialog.querySelector('img');
         large.src = a.src;
-        large.alt = a.title;
-        dialog.querySelector('b').textContent = a.title + ' · ' + a.date;
+        large.alt = a.title || '연구실 활동 사진';
+        dialog.querySelector('b').textContent = [a.title, a.date].filter(Boolean).join(' · ');
         dialog.showModal();
       };
     } else {
