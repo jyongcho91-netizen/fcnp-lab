@@ -128,6 +128,22 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 .map{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:var(--tint)}
 .contact .maplink{margin-top:12px;font-weight:600}
 @media(max-width:760px){.contact dl{gap:8px 18px}.map{height:320px}}
+.topic h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:21px}
+.topic .no{color:var(--main)}
+.topic h3 small{font-size:16px;font-weight:500;color:var(--sub)}
+.topic dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px 20px;margin:0}
+.topic dt{color:var(--sub);font-weight:600}
+.topic dd{margin:0;overflow-wrap:anywhere}
+.topic .goal{font-weight:600}
+.topic ul{margin:0;padding-left:18px}
+.topic li+li{margin-top:2px}
+.topic .ref{font-size:15px}
+.topic .ref .t{font-weight:600}
+.topic .ref .j{color:var(--main);font-weight:500}
+.topic .ref .a{color:var(--sub)}
+.topic .ref .a b{color:var(--ink)}
+.topic .ref a{color:var(--main)}
+@media(max-width:760px){.topic dl{grid-template-columns:minmax(0,1fr);gap:2px}.topic dd{margin-bottom:12px}.topic dd:last-child{margin-bottom:0}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -163,8 +179,51 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
   <section class="panel" data-tab="research"><div class="wrap block">
     <h2>Research</h2>
     <div class="list">
-      <div class="item"><h3>Food Chemistry</h3><p>식품화학</p><p class="todo">연구 내용 입력 예정</p></div>
-      <div class="item"><h3>Natural Products</h3><p>천연물</p><p class="todo">연구 내용 입력 예정</p></div>
+      <article class="item topic">
+        <h3><span class="no">1</span>Food Chemistry<small>식품화학</small></h3>
+        <dl>
+          <dt>연구 목표</dt><dd class="goal">식품의 품질 및 기능성 향상</dd>
+          <dt>연구 대상</dt><dd>식품 및 식품 소재에 함유된 다양한 화학성분</dd>
+          <dt>연구 내용</dt><dd><ul><li>화학성분의 특성 분석</li><li>가공·발효·저장 과정에서 발생하는 성분 변화 규명</li><li>성분의 생성 기작 규명</li></ul></dd>
+          <dt>대표실적</dt><dd class="ref"><p class="t">Roasting-induced changes in the metabolite profile of laver (Neopyropia yezoensis): Focus on mycosporine-like amino acids and antioxidant activity</p><p class="j">Food Chemistry: X 2026, 39, 104450</p><p class="a">Si-Hun Song, Seung-Hun Chae, Seung-Sik Cho, Hyung Gyun Kim, <b>Jeong-Yong Cho</b></p><p>DOI: <a href="https://doi.org/10.1016/j.fochx.2026.104450" target="_blank" rel="noopener">10.1016/j.fochx.2026.104450</a></p></dd>
+        </dl>
+      </article>
+      <article class="item topic">
+        <h3><span class="no">2</span>Natural Product Chemistry<small>천연물화학</small></h3>
+        <dl>
+          <dt>연구 목표</dt><dd class="goal">신규 화합물 발굴 및 화학구조 규명</dd>
+          <dt>연구 대상</dt><dd>농산물, 해조류 등 다양한 천연자원</dd>
+          <dt>연구 내용</dt><dd><ul><li>천연자원으로부터 유용성분 탐색</li><li>유용성분의 추출·분리·정제</li><li>MS, NMR 등의 분석기법을 활용한 화학구조 규명</li></ul></dd>
+          <dt>대표실적</dt><dd class="ref"><p class="t">New acetylcoumaroylsucrose derivatives from the fruits of Prunus mume and LC-MS-based metabolite analysis of green plum syrup</p><p class="j">Food Chemistry 2026, 512, 148917</p><p class="a">Da Hye Jang, So Ah Kim, Jae-Hak Moon, Ye-Seon Won, Ju Hyung Kim, Sang-Hoon Lee, Heon-Woong Kim, Ryeong Ha Kwon, <b>Jeong-Yong Cho</b></p><p>DOI: <a href="https://doi.org/10.1016/j.foodchem.2026.148917" target="_blank" rel="noopener">10.1016/j.foodchem.2026.148917</a></p></dd>
+        </dl>
+      </article>
+      <article class="item topic">
+        <h3><span class="no">3</span>Food Metabolomics<small>식품 대사체학</small></h3>
+        <dl>
+          <dt>연구 목표</dt><dd class="goal">조건별 대사체 변화 및 특이적 지표성분 규명</dd>
+          <dt>연구 대상</dt><dd>식품 및 천연자원의 대사체</dd>
+          <dt>연구 내용</dt><dd><ul><li>LC-MS 기반 표적 및 비표적 대사체 분석</li><li>다변량 통계분석을 통한 대사체 프로파일 구축</li><li>품종·생육·가공·저장 조건에 따른 대사체 변화 규명</li></ul></dd>
+          <dt>대표실적</dt><dd class="ref"><p class="t">UPLC-QTOF-MS–Based Metabolite Profiling of Two Laver Species (Neoporphyra dentata and Neopyropia yezoensis)</p><p class="j">Journal of Food Processing and Preservation 2026, 2026(1), 6917582</p><p class="a">Si-Hun Song, Aoding Li, Seung-Sik Cho, Hyung Gyun Kim, <b>Jeong-Yong Cho</b></p><p>DOI: <a href="https://doi.org/10.1155/jfpp/6917582" target="_blank" rel="noopener">10.1155/jfpp/6917582</a></p></dd>
+        </dl>
+      </article>
+      <article class="item topic">
+        <h3><span class="no">4</span>Functional Food Materials<small>기능성 식품소재</small></h3>
+        <dl>
+          <dt>연구 목표</dt><dd class="goal">생리활성 물질을 활용한 기능성 식품소재 개발</dd>
+          <dt>연구 대상</dt><dd>식품 및 천연자원 유래 생리활성 물질</dd>
+          <dt>연구 내용</dt><dd><ul><li>항산화, 항염증, 지방세포 분화 억제, 파골세포 분화 억제 등의 활성 평가</li><li>세포 및 동물모델을 활용한 작용기전 규명</li><li>공동연구를 통한 활성 평가 및 소재 개발</li></ul></dd>
+          <dt>대표실적</dt><dd class="ref"><p class="t">Hydrangeic Acid Attenuates LPS-Induced Inflammatory Responses in HT-29 Intestinal Epithelial Cells: Involvement of TLR4/MD-2–MyD88- and NF-κB-Associated Signaling</p><p class="j">Antioxidants 2026, 15(12), 1657</p><p class="a">Seung-Yub Song, Ye-Seon Won, Young-Chang Cho, Dae-Hun Park, Si-Hun Song, Jin-Woo Park, Qiang Wang, DucDat Le, Mina Lee, Jin-Cheol Yoo, <b>Jeong-Yong Cho</b>, Seung-Sik Cho</p><p>DOI: <a href="https://doi.org/10.3390/antiox15121657" target="_blank" rel="noopener">10.3390/antiox15121657</a></p></dd>
+        </dl>
+      </article>
+      <article class="item topic">
+        <h3><span class="no">5</span>Upcycling of Agro-Food By-Products<small>농식품 부산물 업사이클링</small></h3>
+        <dl>
+          <dt>연구 목표</dt><dd class="goal">식품 및 비식품 분야에 적용 가능한 고부가가치 소재 개발</dd>
+          <dt>연구 대상</dt><dd>농식품 생산 및 가공 과정에서 발생하는 부산물</dd>
+          <dt>연구 내용</dt><dd><ul><li>부산물로부터 유용 저분자 화합물 분리·회수</li><li>부산물로부터 유용 고분자 화합물 분리·회수</li><li>회수한 화합물 기반의 고부가가치 소재 개발</li></ul></dd>
+          <dt>대표실적</dt><dd class="ref"><p class="t">Application of kombucha fermentation to improve the stability of bioactive metabolites in purple corn (Zea mays L.) cob extract</p><p class="j">LWT 2026, 247, 119326</p><p class="a">Ki-Nam Yoon, Si-Hun Song, Da-Eun Jang, Min-Hyeong Kim, Ji-Woo Hong, Ye-Seon Won, Seo-Jin Lee, Alexander Myoung Joon Min, Young-Min Kim, <b>Jeong-Yong Cho</b></p><p>DOI: <a href="https://doi.org/10.1016/j.lwt.2026.119326" target="_blank" rel="noopener">10.1016/j.lwt.2026.119326</a></p></dd>
+        </dl>
+      </article>
     </div>
   </div></section>
 
