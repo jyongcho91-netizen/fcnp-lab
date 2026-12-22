@@ -120,6 +120,14 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 .papers .doi{margin-top:6px;font-size:15px}
 .papers .doi a{color:var(--main)}
 @media(max-width:760px){nav.sub.two{grid-template-columns:1fr 1fr}.papers li{padding-top:0}}
+.contact{margin-top:24px}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin:0 0 24px}
+.contact dt{color:var(--sub);font-weight:600}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.contact a{color:var(--main)}
+.map{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:var(--tint)}
+.contact .maplink{margin-top:12px;font-weight:600}
+@media(max-width:760px){.contact dl{gap:8px 18px}.map{height:320px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -264,9 +272,14 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 
   <section class="panel" data-tab="contact"><div class="wrap block">
     <h2>Contact</h2>
-    <div class="list">
-      <div class="item"><h3>위치</h3><p class="todo">주소 입력 예정</p></div>
-      <div class="item"><h3>연락처</h3><p class="todo">전화, 이메일 입력 예정</p></div>
+    <div class="item contact">
+      <dl>
+        <dt>주소</dt><dd>(61186) 광주광역시 북구 용봉로 77<br>전남대학교 농업생명과학대학 3호관 103호</dd>
+        <dt>연락처</dt><dd><a href="tel:062-530-2143">062-530-2143</a></dd>
+        <dt>이메일</dt><dd><a href="mailto:jyongcho17@jnu.ac.kr">jyongcho17@jnu.ac.kr</a></dd>
+      </dl>
+      <iframe class="map" title="전남대학교 농업생명과학대학 3호관 지도" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1500!2d126.902734!3d35.176387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35718c505e0ef77b:0x65449f622bacfd9c!2s%EC%A0%84%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%86%8D%EC%97%85%EC%83%9D%EB%AA%85%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%993%ED%98%B8%EA%B4%80!5e0!3m2!1sko!2skr!4v1766390000000!5m2!1sko!2skr" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <p class="maplink"><a href="https://maps.app.goo.gl/BFvMY3gimyQ2dLNp7" target="_blank" rel="noopener">Google 지도에서 열기</a></p>
     </div>
   </div></section>
 </main>
