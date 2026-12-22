@@ -16,10 +16,13 @@ nav{display:flex;gap:28px}
 nav a{padding:10px 0 12px;color:var(--sub);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
 nav a:hover{color:var(--main)}
 nav a[aria-current]{color:var(--main);border-color:var(--main)}
+nav.sub{margin-top:16px;border-bottom:1px solid var(--line)}
+nav.sub a{margin-bottom:-1px}
 a:focus-visible,button:focus-visible{outline:3px solid #dca468;outline-offset:3px}
 main{min-height:65vh}
-.js .panel{display:none}
-.js .panel.on{display:block}
+.js .panel,.js .part{display:none}
+.js .panel.on,.js .part.on{display:block}
+.part{padding-top:24px}
 .hero{position:relative;height:min(56vh,520px);min-height:340px;background:#f3e4cd;overflow:hidden}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
 .hero .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
@@ -111,9 +114,12 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 
   <section class="panel" data-tab="people"><div class="wrap block">
     <h2>People</h2>
-    <div class="list">
-      <div class="item">
-        <h3>Professor</h3>
+    <nav class="sub" aria-label="People 메뉴">
+      <a href="#professor">Professor</a>
+      <a href="#members">Current Members</a>
+      <a href="#alumni">Alumni</a>
+    </nav>
+    <div class="part" data-part="professor">
         <div class="prof">
           <img src="images/professor.jpg" alt="조정용 교수" width="150" height="208">
           <div>
@@ -150,10 +156,9 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
             </ul>
           </div>
         </div>
-      </div>
-      <div class="item"><h3>Current Members</h3><p class="todo">구성원 입력 예정</p></div>
-      <div class="item"><h3>Alumni</h3><p class="todo">졸업생 입력 예정</p></div>
     </div>
+    <div class="part" data-part="members"><p class="todo">구성원 입력 예정</p></div>
+    <div class="part" data-part="alumni"><p class="todo">졸업생 입력 예정</p></div>
   </div></section>
 
   <section class="panel" data-tab="publications"><div class="wrap block">
@@ -230,11 +235,15 @@ document.querySelectorAll('.photos').forEach(box => {
 
 function showTab() {
   const panels = [...document.querySelectorAll('.panel')];
+  const parts = [...document.querySelectorAll('.part')];
   const id = location.hash.slice(1);
-  const tab = panels.some(p => p.dataset.tab === id) ? id : 'home';
+  const isPart = parts.some(p => p.dataset.part === id);
+  const part = isPart ? id : 'professor';
+  const tab = isPart ? 'people' : panels.some(p => p.dataset.tab === id) ? id : 'home';
   panels.forEach(p => p.classList.toggle('on', p.dataset.tab === tab));
+  parts.forEach(p => p.classList.toggle('on', p.dataset.part === part));
   document.querySelectorAll('nav a').forEach(a => {
-    if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page');
+    if (a.hash === '#' + tab || a.hash === '#' + part) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   scrollTo(0, 0);
