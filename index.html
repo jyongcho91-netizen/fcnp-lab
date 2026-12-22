@@ -76,6 +76,9 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 .info b{display:block;font-size:17px}
 .info a,.info span{display:block;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
 .info a{color:var(--main)}
+.group>.todo{margin:0}
+.member .info>*{display:block}
+.member .note{font-size:14px;color:var(--main)}
 @media(max-width:1000px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   .members{grid-template-columns:minmax(0,1fr)}
@@ -253,12 +256,27 @@ document.querySelectorAll('.photos').forEach(box => {
   });
 });
 
-// 구성원: 이름, 이메일, 사진(images/파일이름.jpg)을 넣으면 빈칸이 채워집니다. 줄을 더하면 사람이 늘어납니다.
+// 구성원: name 이름, en 영문 이름, note 과정 표시(선택), email 이메일, src 사진(images/파일이름.jpg). 줄을 더하면 사람이 늘어납니다.
 const members = {
-  'Postdoctoral researcher': [{name:'', email:'', src:''}],
-  'Ph.D. student': [{name:'', email:'', src:''}, {name:'', email:'', src:''}, {name:'', email:'', src:''}],
-  "Master's student": [{name:'', email:'', src:''}, {name:'', email:'', src:''}, {name:'', email:'', src:''}],
-  'Undergraduate student': [{name:'', email:'', src:''}, {name:'', email:'', src:''}, {name:'', email:'', src:''}]
+  'Postdoctoral researcher': [
+    {name:'송시훈', en:'Song Si-Hun', email:'', src:''},
+    {name:'윤석민', en:'Yun Suk-Min', email:'', src:''}
+  ],
+  'Ph.D. student': [
+    {name:'Li Aoding', en:'Aoding Li', email:'', src:''},
+    {name:'이선진', en:'Seon-Jin Lee', email:'', src:''},
+    {name:'원예선', en:'Ye-Seon Won', note:'석박사과정', email:'', src:''}
+  ],
+  "Master's student": [
+    {name:'이다은', en:'Da-Eun Lee', email:'', src:''},
+    {name:'신지원', en:'Ji-Won Shin', email:'', src:''},
+    {name:'박유미', en:'Yu-Mi Park', email:'', src:''},
+    {name:'이주미', en:'Ju-mi Lee', email:'', src:''},
+    {name:'홍지우', en:'Ji-Woo Hong', note:'학석사과정', email:'', src:''},
+    {name:'윤현진', en:'Hyun-Jin Yun', note:'학석사과정', email:'', src:''},
+    {name:'이유나', en:'Yu-Na Lee', note:'학석사과정', email:'', src:''}
+  ],
+  'Undergraduate student': []
 };
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -281,11 +299,14 @@ Object.entries(members).forEach(([role, people]) => {
     const info = el('div', 'info');
     const mail = el(p.email ? 'a' : 'span', '', p.email || '이메일 입력 예정');
     if (p.email) mail.href = 'mailto:' + p.email;
-    info.append(el('b', '', p.name || '이름 입력 예정'), mail);
+    info.append(el('b', '', p.name || '이름 입력 예정'));
+    if (p.en) info.append(el('span', 'en', p.en));
+    if (p.note) info.append(el('span', 'note', p.note));
+    info.append(mail);
     card.append(face, info);
     grid.append(card);
   });
-  group.append(el('h3', '', role), grid);
+  group.append(el('h3', '', role), people.length ? grid : el('p', 'todo', '구성원 입력 예정'));
   document.querySelector('[data-part="members"]').append(group);
 });
 
