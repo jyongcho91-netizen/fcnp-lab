@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Chemistry and Natural Products Lab</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+@font-face{font-family:"Pretendard Lab";font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard Lab";font-weight:500;font-display:swap;src:url(fonts/Pretendard-Medium.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard Lab";font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard Lab";font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.subset.woff2) format("woff2")}
+:root{--ink:#2b3320;--sub:#59634a;--line:#cdd8b4;--tint:#e6edd5;--main:#4d691f;--bg:#e8eed9;--card:#fcfdf8}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit}
+body{margin:0;font-family:"Pretendard Lab",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;word-break:keep-all}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.name{display:block;padding:18px 0 8px;font-size:20px;font-weight:700;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:28px}
+nav a{padding:10px 0 12px;color:var(--sub);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover{color:var(--main)}
+nav a[aria-current]{color:var(--main);border-color:var(--main)}
+nav.sub{margin-top:20px;gap:4px}
+nav.sub a{position:relative;z-index:1;margin-bottom:-1px;padding:10px 20px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0}
+nav.sub a[aria-current]{background:var(--card);border-color:var(--line)}
+a:focus-visible,button:focus-visible{outline:3px solid #a3ba6c;outline-offset:3px}
+main{min-height:65vh}
+.js .panel,.js .part{display:none}
+.js .panel.on,.js .part.on{display:block}
+.part{padding:32px;background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px}
+.part>.todo{margin:0}
+.hero{position:relative;height:min(56vh,520px);min-height:340px;background:#d6e1bb;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+.hero .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{margin:0;font-size:clamp(30px,4.6vw,54px);line-height:1.15;max-width:11em}
+.hero p{margin:14px 0 0;font-size:18px;color:#46523a}
+.block{padding:48px 0 72px}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+h2{margin:0;font-size:30px;line-height:1.3}
+h3{margin:0 0 6px;font-size:20px}
+.row a{color:var(--main);font-weight:600}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.photo{padding:10px 10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font:inherit;color:inherit}
+button.photo{cursor:pointer}
+.pic{display:block;aspect-ratio:4/3;background:var(--tint);border-radius:6px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.slot{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border:2px dashed #9bad74;color:var(--sub);font-size:15px}
+.hero .slot{position:absolute;inset:16px;border-radius:6px;align-items:flex-end;justify-content:flex-end}
+.photo b{display:block;margin-top:10px}
+.photo small,.todo{color:var(--sub)}
+.item{padding:24px 28px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.item p{margin:0}
+.list{display:grid;gap:16px;margin-top:24px}
+.prof{display:flex;gap:36px;align-items:flex-start}
+.prof img{flex:none;width:150px;height:auto;border-radius:6px}
+.prof>div{flex:1;min-width:0}
+.prof .who{margin:0;font-size:24px;font-weight:700;line-height:1.3}
+.prof .who span{margin-left:6px;font-size:17px;font-weight:500;color:var(--sub)}
+.prof dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 20px;margin:14px 0 0}
+.prof dt{color:var(--sub)}
+.prof dd{margin:0;overflow-wrap:anywhere}
+.prof dd a{color:var(--main)}
+.prof h4{margin:24px 0 6px;padding-top:20px;border-top:1px solid var(--line);font-size:17px}
+.prof ul{margin:0;padding-left:20px}
+.prof li{margin:4px 0}
+footer{background:var(--card);border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-size:14px}
+dialog{border:0;border-radius:8px;padding:16px;width:min(920px,92vw)}
+dialog::backdrop{background:rgba(34,42,24,.75)}
+dialog img{display:block;width:100%;max-height:70vh;object-fit:contain}
+dialog div{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px}
+dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer}
+.group+.group{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.group h3{margin:0 0 14px}
+.members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.member{display:flex;gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.face{flex:none;width:84px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--tint)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.slot{padding:4px;font-size:13px;line-height:1.4}
+.info{min-width:0}
+.info b{display:block;font-size:17px}
+.info a,.info span{display:block;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.info a{color:var(--main)}
+.group>.todo{margin:0}
+.member .info>*{display:block}
+.member .note{font-size:14px;color:var(--main)}
+@media(max-width:1000px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .members{grid-template-columns:minmax(0,1fr)}
+  .wrap{padding:0 18px}
+  .name{font-size:17px;padding-top:12px}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  nav a{text-align:center;padding:8px 0;font-size:15px}
+  nav.sub{grid-template-columns:1fr auto 1fr}
+  nav.sub a{white-space:nowrap;padding:8px 10px}
+  .part{padding:22px 18px;border-radius:0 0 10px 10px}
+  .item{padding:20px 18px}
+  .hero img{opacity:.45}
+  .photos{grid-template-columns:repeat(2,1fr);gap:16px}
+  .block{padding:36px 0 56px}
+  .prof{flex-direction:column;gap:18px}
+}
+.cnt{margin-left:4px;font-size:15px;font-weight:500;color:var(--sub)}
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ac{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ac b{display:block;overflow-wrap:anywhere}
+.ac span{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.yr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0}
+.yr+.yr{border-top:1px solid var(--line)}
+.yr strong{padding-top:10px;font-size:18px;color:var(--main)}
+@media(max-width:760px){.ag{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ac{padding:10px}.ac span{font-size:13px}.yr{grid-template-columns:minmax(0,1fr);gap:8px}.yr strong{padding:0}}
+.papers{margin:0;padding:0;list-style:none}
+.papers li{padding:10px 0 18px}
+.papers li+li{padding-top:18px;border-top:1px solid var(--line)}
+.papers p{margin:0;overflow-wrap:anywhere}
+.papers .title{font-size:17px;font-weight:600;line-height:1.5}
+.papers .journal{margin-top:6px;color:var(--main);font-weight:500}
+.papers .authors{margin-top:4px;font-size:15px;color:var(--sub)}
+.papers .authors b{font-weight:700;color:var(--ink)}
+.papers .doi{margin-top:6px;font-size:15px}
+.papers .doi a{color:var(--main)}
+@media(max-width:760px){nav.sub.two{grid-template-columns:1fr 1fr}.papers li{padding-top:0}}
+.contact{margin-top:24px}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin:0 0 24px}
+.contact dt{color:var(--sub);font-weight:600}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.contact a{color:var(--main)}
+.map{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:var(--tint)}
+.contact .maplink{margin-top:12px;font-weight:600}
+@media(max-width:760px){.contact dl{gap:8px 18px}.map{height:320px}}
+.topic h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:21px}
+.topic .no{color:var(--main)}
+.topic h3 small{font-size:16px;font-weight:500;color:var(--sub)}
+.topic dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px 20px;margin:0}
+.topic dt{color:var(--sub);font-weight:600}
+.topic dd{margin:0;overflow-wrap:anywhere}
+.topic .goal{font-weight:600}
+.topic ul{margin:0;padding-left:18px}
+.topic li+li{margin-top:2px}
+.topic .ref{font-size:15px}
+.topic .ref .t{font-weight:600}
+.topic .ref .j{color:var(--main);font-weight:500}
+.topic .ref .a{color:var(--sub)}
+.topic .ref .a b{color:var(--ink)}
+.topic .ref a{color:var(--main)}
+@media(max-width:760px){.topic dl{grid-template-columns:minmax(0,1fr);gap:2px}.topic dd{margin-bottom:12px}.topic dd:last-child{margin-bottom:0}}
+.rs{margin-top:24px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.rs-t{margin:0 0 18px;font-weight:700;font-size:17px}
+.rs-t span{display:inline-block;margin-right:10px;padding:2px 10px;border-radius:4px;background:var(--main);color:#fff;font-size:13px;font-weight:600}
+.rs-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.topic .rs-flow li{position:relative;margin:0;text-align:center}
+.rs-flow li+li::before{content:"";position:absolute;left:-23px;top:42px;width:10px;height:10px;border-top:3px solid var(--main);border-right:3px solid var(--main);transform:rotate(45deg)}
+.rs-flow svg{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 8px}
+.rs-flow b,.rs-flow span{display:block}
+.rs-flow span{font-size:14px;line-height:1.5;color:var(--sub)}
+.rs-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.rs-key div{padding:12px;border-top:3px solid var(--main);background:#f6f8f2;text-align:center}
+.rs-key b{display:block;font-size:19px;color:var(--main)}
+.rs-key span{font-size:14px;color:var(--sub)}
+.rs-img img{display:block;width:100%;max-width:860px;height:auto;margin:0 auto}
+.rs-cap{margin:12px 0 0;font-size:14px;color:var(--sub);text-align:center}
+.rs-cap a{color:var(--main)}
+@media(max-width:760px){.rs{padding:16px}.rs-flow{grid-template-columns:minmax(0,1fr);gap:22px}.topic .rs-flow li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left}.rs-flow li+li::before{left:43px;top:-19px;transform:rotate(135deg)}.rs-flow svg{margin:0}.rs-key{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="noindex"></head><body style="background:#fff"><div style="max-width:1100px;margin:0 auto;padding:12px"><article class="item topic">
+        <h3><span class="no">5</span>Upcycling of Agro-Food By-Products<small>농식품 부산물 업사이클링</small></h3>
+        <dl>
+          <dt>연구 목표</dt><dd class="goal">식품 및 비식품 분야에 적용 가능한 고부가가치 소재 개발</dd>
+          <dt>연구 대상</dt><dd>농식품 생산 및 가공 과정에서 발생하는 부산물</dd>
+          <dt>연구 내용</dt><dd><ul><li>부산물로부터 유용 저분자 화합물 분리·회수</li><li>부산물로부터 유용 고분자 화합물 분리·회수</li><li>회수한 화합물 기반의 고부가가치 소재 개발</li></ul></dd>
+        </dl>
+      <div class="rs"><p class="rs-t"><span>연구 사례</span>자색옥수수 속대 추출물을 활용한 콤부차의 안토시아닌 안정성 및 항산화 활성 향상</p><ol class="rs-flow"><li><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="44" y="8" width="32" height="74" rx="15" fill="#c99bd3" stroke="#4a1766" stroke-width="2"/><circle cx="52" cy="20" r="2.6" fill="#8d4fa3"/><circle cx="60" cy="20" r="2.6" fill="#8d4fa3"/><circle cx="68" cy="20" r="2.6" fill="#8d4fa3"/><circle cx="52" cy="29" r="2.6" fill="#8d4fa3"/><circle cx="60" cy="29" r="2.6" fill="#8d4fa3"/><circle cx="68" cy="29" r="2.6" fill="#8d4fa3"/><circle cx="52" cy="38" r="2.6" fill="#8d4fa3"/><circle cx="60" cy="38" r="2.6" fill="#8d4fa3"/><circle cx="68" cy="38" r="2.6" fill="#8d4fa3"/><circle cx="52" cy="47" r="2.6" fill="#8d4fa3"/><circle cx="60" cy="47" r="2.6" fill="#8d4fa3"/><circle cx="68" cy="47" r="2.6" fill="#8d4fa3"/><circle cx="52" cy="56" r="2.6" fill="#8d4fa3"/><circle cx="60" cy="56" r="2.6" fill="#8d4fa3"/><circle cx="68" cy="56" r="2.6" fill="#8d4fa3"/><circle cx="52" cy="65" r="2.6" fill="#8d4fa3"/><circle cx="60" cy="65" r="2.6" fill="#8d4fa3"/><circle cx="68" cy="65" r="2.6" fill="#8d4fa3"/><path d="M50 78q-22-6-20-34 14 10 20 34zM70 78q22-6 20-34-14 10-20 34z" fill="#7ba653" stroke="#46683c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>1. 부산물</b><span>버려지는 자색옥수수 속대<br>건조·분쇄</span></div></li><li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M38 14h44M43 14v50q0 8 8 8h18q8 0 8-8V14" fill="#fff" stroke="#3f4a35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 34h30v29q0 7-7 7H52q-7 0-7-7z" fill="#83409a"/><circle cx="54" cy="56" r="3" fill="#d9b8e2"/><circle cx="65" cy="48" r="3" fill="#d9b8e2"/><circle cx="61" cy="61" r="2" fill="#d9b8e2"/><path d="M34 80h52" stroke="#c0504d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>2. 추출</b><span>열수 추출(95 °C, 30분)<br>농축·동결건조</span></div></li><li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M36 20h48v52q0 10-10 10H46q-10 0-10-10z" fill="#fff" stroke="#3f4a35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 36h44v35q0 9-9 9H47q-9 0-9-9z" fill="#8c2f6b"/><rect x="38" y="32" width="44" height="9" rx="4" fill="#f3dfb6" stroke="#b58a2a" stroke-width="1.5"/><path d="M33 20q27-14 54 0z" fill="#e6e0d0" stroke="#3f4a35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="56" r="2.5" fill="#e3b4d2"/><circle cx="68" cy="52" r="2.5" fill="#e3b4d2"/><circle cx="61" cy="68" r="2.5" fill="#e3b4d2"/></svg><div><b>3. 콤부차 발효</b><span>녹차·설탕·SCOBY에 추출물<br>0~10 g/L 첨가, 25 °C 16일</span></div></li><li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M18 10v68h88" fill="none" stroke="#3f4a35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 74h12l5-24 5 24h9l6-58 6 58h9l5-36 5 36h16" fill="none" stroke="#83409a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>4. 분석</b><span>pH·안토시아닌·항산화 활성<br>LC-MS 대사체 분석</span></div></li></ol><div class="rs-key"><div><b>1.62배 증가</b><span>총 안토시아닌 40.88 → 66.40 mg/L (추출물 10 g/L, 발효 16일)</span></div><div><b>pH 2.12~2.19</b><span>발효 16일, 안토시아닌이 안정한 산성 환경 형성</span></div><div><b>약 4배</b><span>철 환원력(FRAP) 1.19 → 4.80 g/L (무첨가 대비 10 g/L 첨가)</span></div></div><a class="rs-img" href="images/data-05-kombucha.png" target="_blank" rel="noopener"><img src="images/data-05-kombucha.png" width="2059" height="717" alt="속대 추출물 첨가 콤부차의 총 안토시아닌과 항산화 활성(평균 ± 표준편차, n = 3)"></a><p class="rs-cap">속대 추출물 첨가 콤부차의 총 안토시아닌과 항산화 활성(평균 ± 표준편차, n = 3)</p></div>
+      </article></div></body></html>
