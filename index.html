@@ -30,10 +30,10 @@ main{min-height:65vh}
 .js .panel.on,.js .part.on{display:block}
 .part{padding:32px;background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px}
 .part>.todo{margin:0}
-.hero{position:relative;height:min(56vh,520px);min-height:340px;background:#d6e1bb;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
-.hero .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
-.hero h1{margin:0;font-size:clamp(30px,4.6vw,54px);line-height:1.15;max-width:11em}
+.hero{position:relative;aspect-ratio:3/1;width:100%;max-height:max(560px,22vw);background:#eef7f0;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 60%;display:block}
+.hero .wrap{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:3vw}
+.hero h1{margin:0;font-size:clamp(28px,3.4vw,50px);line-height:1.2;white-space:nowrap}
 .hero p{margin:14px 0 0;font-size:18px;color:#46523a}
 .block{padding:48px 0 72px}
 .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
@@ -85,6 +85,13 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 .member .info>*{display:block}
 .member .note{font-size:14px;color:var(--main)}
 @media(max-width:1000px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+  .hero{aspect-ratio:auto;max-height:none;background:linear-gradient(#f2f9f3,#d9efe0)}
+  .hero .wrap{position:static;padding-top:32px;padding-bottom:20px}
+  .hero h1{font-size:clamp(24px,7.4vw,40px)}
+  .hero p{margin-top:10px;font-size:17px}
+  .hero img{position:static;height:auto;aspect-ratio:3/2;object-position:right center}
+}
 @media(max-width:760px){
   .members{grid-template-columns:minmax(0,1fr)}
   .wrap{padding:0 18px}
@@ -95,7 +102,6 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
   nav.sub a{white-space:nowrap;padding:8px 10px}
   .part{padding:22px 18px;border-radius:0 0 10px 10px}
   .item{padding:20px 18px}
-  .hero img{opacity:.45}
   .photos{grid-template-columns:repeat(2,1fr);gap:16px}
   .block{padding:36px 0 56px}
   .prof{flex-direction:column;gap:18px}
@@ -180,12 +186,11 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 <main>
   <section class="panel" data-tab="home">
     <div class="hero">
-      <!-- 메인 사진: 아래 slot 줄을 <img src="images/hero.jpg" alt=""> 로 바꾸면 됩니다. -->
-      <div class="slot">메인 사진 위치</div>
       <div class="wrap">
-        <h1>Food Chemistry and Natural Products Lab</h1>
+        <h1>Food Chemistry and<br>Natural Products Lab</h1>
         <p>식품화학 · 천연물 연구실</p>
       </div>
+      <img src="images/hero.avif" width="1600" height="533" alt="김, 산수국, 블루베리, 함초, 자색옥수수와 연구실 구성원을 그린 수채화">
     </div>
     <div class="wrap block">
       <div class="row"><h2>Activities</h2><a href="#activities">전체 보기</a></div>
