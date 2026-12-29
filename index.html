@@ -167,6 +167,10 @@ dialog button{border:1px solid var(--line);background:#fff;border-radius:6px;pad
 .rs-cap{margin:12px 0 0;font-size:14px;color:var(--sub);text-align:center}
 .rs-cap a{color:var(--main)}
 @media(max-width:760px){.rs{padding:16px}.rs-flow{grid-template-columns:minmax(0,1fr);gap:22px}.topic .rs-flow li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left}.rs-flow li+li::before{left:43px;top:-19px;transform:rotate(135deg)}.rs-flow svg{margin:0}.rs-key{grid-template-columns:minmax(0,1fr)}}
+/* 사진 저장 방지: 우클릭, 끌기, 길게 누르기, 인쇄 */
+.hero img,.prof img,.pic img,.face img,dialog img{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pic,.face,dialog{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media print{.hero img,.prof img,.pic img,.face img,dialog img{display:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -620,6 +624,17 @@ function showTab() {
 }
 addEventListener('hashchange', showTab);
 showTab();
+</script>
+<script>
+  // 사진 저장 방지: 사진 위에서 우클릭 메뉴와 끌기를 막습니다.
+  (() => {
+    const sel = '.hero img,.prof img,.pic img,.face img,dialog img';
+    const onPhoto = e => [...document.querySelectorAll(sel)].some(i => {
+      const r = i.getBoundingClientRect();
+      return r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    });
+    for (const type of ['contextmenu', 'dragstart']) document.addEventListener(type, e => { if (onPhoto(e)) e.preventDefault(); });
+  })();
 </script>
 </body>
 </html>
